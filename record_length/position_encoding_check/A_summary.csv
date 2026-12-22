@@ -1,0 +1,7 @@
+model,R2_mean,MAE_mean,MSESS_mean,R2_sd,MAE_sd,MSESS_sd,runs_neg_R2
+Transformer (published),0.0666,0.0557,-3.7998,0.151,0.0048,0.6711,7.0
+Transformer +PE,0.8909,0.0202,0.482,0.0384,0.0043,0.1984,0.0
+Transformer +PE +last-token,0.8911,0.0166,0.4767,0.0141,0.0007,0.0396,0.0
+CNN-Transformer (published),0.7726,0.0256,-0.0933,0.0508,0.002,0.2318,0.0
+CNN-Transformer +PE,0.7821,0.0277,-0.0633,0.0474,0.0037,0.2815,0.0
+CNN-Transformer +PE +last-token,0.8516,0.0208,0.2748,0.052,0.0025,0.2385,0.0

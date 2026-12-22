@@ -7,8 +7,20 @@ climate data (2016–2024).
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20276859.svg)](https://doi.org/10.5281/zenodo.20276859)
 
-This repository accompanies a manuscript that is currently under peer review. It contains the complete pipeline from data extraction through
-model training, uncertainty quantification, and future forecasting.
+It holds two studies:
+
+1. **[`record_length/`](record_length/) (new, December 2026): how many years of satellite record does deep learning need?**
+   Monthly MODIS EVI and ERA5-Land climate, February 2000 to November 2026, for the four governorates and 74 grid cells.
+   This is the code and data of the current manuscript. Start here.
+2. **[`leakage_free/`](leakage_free/): the earlier nine-model comparison** on Sentinel-2 data for 2016–2024, with uncertainty and scenarios.
+
+> ## ⚠️ Correction (December 2026): the Transformer result
+>
+> The negative R² of the plain Transformer in `leakage_free/` came from its design, not from a general weakness of Transformers.
+> That network had no position encoding and averaged over the 24-month window, so it could not tell which calendar month comes next.
+> With position encoding, and the forecast read from the last month, the same test gives a mean R² of 0.89 instead of 0.07
+> (re-run of the published design), and no negative run. For the CNN-Transformer the change is from 0.77 to 0.85.
+> See [`record_length/position_encoding_check/`](record_length/position_encoding_check/). The results in `leakage_free/` are kept as they were.
 
 > ## ⚠️ Correction (November 2026): leakage-free re-run
 >
@@ -57,7 +69,13 @@ See [`leakage_free/README.md`](leakage_free/README.md) for the scripts, outputs 
 ## Repository structure
 
 ```
-├── leakage_free/              # CORRECTED code and results used in the revised manuscript
+├── record_length/             # NEW: record-length study, MODIS 2000–2026 (current manuscript)
+│   ├── src/                   #   data export, models, summary tables, figures
+│   ├── data/                  #   monthly EVI and climate, 78 units
+│   ├── results/               #   all forecasts, tables and ablations
+│   ├── position_encoding_check/ # why the earlier Transformer failed
+│   └── run_all.sh
+├── leakage_free/              # Earlier study: corrected code and results (Sentinel-2, 2016–2024)
 │   ├── src/                   #   scripts (benchmark, baselines, transfer, ablation, MC dropout, scenarios)
 │   ├── results/raw/           #   per-governorate outputs (all seeds, all test-month predictions)
 │   ├── results/summary/       #   manuscript tables (Table 2, Table 4, Tables S2/S4, skill scores)
@@ -170,7 +188,8 @@ If you use this code or data, please cite:
 > Until the article is published, please cite the repository archive below. The article reference will be added here once it is available.
 
 Repository archive (Zenodo):
-- **Version 2.0.0, leakage-free revision (cite this version):** [https://doi.org/10.5281/zenodo.24351353](https://doi.org/10.5281/zenodo.24351353)
+- Version 3.0.0, record-length study: use the newest version listed under "All versions" below
+- Version 2.0.0, leakage-free revision (earlier study): [https://doi.org/10.5281/zenodo.24351353](https://doi.org/10.5281/zenodo.24351353)
 - Version 1.0.0, original submission (superseded): [https://doi.org/10.5281/zenodo.20276860](https://doi.org/10.5281/zenodo.20276860)
 - All versions (concept DOI, resolves to the latest): [https://doi.org/10.5281/zenodo.20276859](https://doi.org/10.5281/zenodo.20276859)
 

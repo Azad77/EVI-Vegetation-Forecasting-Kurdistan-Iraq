@@ -1,0 +1,5 @@
+region,months,r,r_anomaly,mean_difference,rmse
+Duhok,107,0.939,0.833,0.02,0.031
+Erbil,106,0.919,0.85,0.024,0.038
+Halabja,102,0.917,0.834,0.016,0.041
+Sulaymaniyah,107,0.904,0.805,0.018,0.035
