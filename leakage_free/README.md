@@ -4,6 +4,9 @@ This folder holds the corrected code and every result reported in the revised ma
 modelling stages (5–10) of the original notebook, which are archived in
 [`../archive/original_submission/`](../archive/original_submission/).
 
+> **Note (December 2026):** the poor Transformer and CNN-Transformer results below are caused by missing position encoding
+> and by averaging over the window. See [`../record_length/position_encoding_check/`](../record_length/position_encoding_check/).
+
 ## What was wrong and what changed
 
 | | Original notebook | Leakage-free code (this folder) |
