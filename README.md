@@ -188,7 +188,7 @@ If you use this code or data, please cite:
 > Until the article is published, please cite the repository archive below. The article reference will be added here once it is available.
 
 Repository archive (Zenodo):
-- Version 3.0.0, record-length study: use the newest version listed under "All versions" below
+- **Version 3.0.0, record-length study (cite this version for the current manuscript):** [https://doi.org/10.5281/zenodo.25538078](https://doi.org/10.5281/zenodo.25538078)
 - Version 2.0.0, leakage-free revision (earlier study): [https://doi.org/10.5281/zenodo.24351353](https://doi.org/10.5281/zenodo.24351353)
 - Version 1.0.0, original submission (superseded): [https://doi.org/10.5281/zenodo.20276860](https://doi.org/10.5281/zenodo.20276860)
 - All versions (concept DOI, resolves to the latest): [https://doi.org/10.5281/zenodo.20276859](https://doi.org/10.5281/zenodo.20276859)
